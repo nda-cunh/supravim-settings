@@ -63,10 +63,15 @@ public class GroupONode : ONode {
 		this.parent_name = parent_name;
 		this.name_of_group = name;
 
-		if (parent_name in SupraParser.group_lores) {
-			this.lore_of_group = SupraParser.group_lores[parent_name].lore;
-		} else {
+		if (SupraParser.group_lores == null) {
 			this.lore_of_group = "???";
+		}
+		else {
+			if (parent_name in SupraParser.group_lores) {
+				this.lore_of_group = SupraParser.group_lores[parent_name].lore;
+			} else {
+				this.lore_of_group = "???";
+			}
 		}
 	}
 
